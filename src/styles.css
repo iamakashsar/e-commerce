@@ -1,0 +1,918 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Any of your custom styles go after these lines */
+/* ------------------- COLOR PALETTE ------------------- */
+
+:root {
+  --primary-color: #00735E;
+  --secondary-color: #F68D3E;
+  --bg-light: #F8F7F3;
+  --text-dark: #222;
+  --link-color: var(--primary-color);
+  --accent-light: #E0F2EF;
+}
+
+/* ------------------- BASE ------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* For Headings (H1, H2, H3, H4, H5, H6) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif; /* 'serif' is the generic fallback */
+  font-weight: 700; /* Or 400, depending on the specific heading level */
+  /* Add other styling like color, line-height, etc. */
+}
+
+/* For Body Text, Paragraphs, Links, etc. */
+body {
+  font-family: 'Open Sans', sans-serif; /* 'sans-serif' is the generic fallback */
+  font-weight: 400; /* Or 300, 600 depending on context */
+  /* Set base font-size, line-height, color, etc. */
+}
+
+/* Specific elements like navigation links might use the body font */
+nav a {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  /* ... */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: revert;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.3px;
+}
+
+/*section {
+  margin: 4rem 0;
+}*/
+
+a {
+  text-decoration: none;
+  color: var(--link-color);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   COLOR PALETTE
+   Define custom properties (CSS variables) for easy color management.
+   ========================================================================== */
+:root {
+  /* Primary Neutrals */
+  --color-primary-background: #F8F5E1; /* Warm Cream/Ivory */
+  --color-text-dark: #333333;           /* Primary Dark Text */
+  --color-text-light: #FFFFFF;          /* White (for contrast on dark backgrounds) */
+  --color-neutral-grey: #999999;        /* Medium Grey for borders, secondary text */
+  --color-light-grey: #E0E0E0;          /* Very light grey for subtle separators/backgrounds */
+
+  /* Brand Accents */
+  --color-accent-gold: #B88A4F;         /* Highlight/Accent Gold */
+  --color-primary-action: #665B4C;      /* Primary Action Button Color (darker beige/taupe) */
+
+  /* Additional Thematic Colors */
+  --color-sage-green-light: #C2D5C3;    /* Lighter Sage Green (e.g., for subtle backgrounds) */
+  --color-sage-green-dark: #496354;     /* Darker Sage Green (e.g., for accents) */
+  --color-rose-pink-muted: #E2C2C2;     /* Muted Rose Pink (e.g., for highlights or specific sections) */
+  --color-deep-teal: #144555;           /* Deep Teal/Navy (e.g., for footer, important sections) */
+}
+
+/* ==========================================================================
+   GLOBAL STYLES (Example Usage)
+   Applying the defined color variables to common elements.
+   ========================================================================== */
+
+body {
+  background-color: var(--color-primary-background);
+  color: var(--color-text-dark);
+  /* Other body styles */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-dark); /* Headings typically use dark text */
+  /* Other heading styles */
+}
+
+a {
+  color: var(--color-accent-gold); /* Links can use the accent color */
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-action); /* Slightly darker on hover */
+}
+
+button.primary-btn {
+  background-color: var(--color-primary-action);
+  color: var(--color-text-light); /* White text on dark button */
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button.secondary-btn {
+  background-color: transparent;
+  color: var(--color-accent-gold);
+  border: 1px solid var(--color-accent-gold);
+  padding: 8px 18px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.header {
+  background-color: var(--color-text-light); /* White background for header */
+  border-bottom: 1px solid var(--color-light-grey);
+  /* Other header styles */
+}
+
+.footer {
+  background-color: var(--color-deep-teal); /* Deep teal for the footer */
+  color: var(--color-text-light); /* Light text on dark footer */
+  padding: 40px 0;
+  /* Other footer styles */
+}
+
+.testimonial-card {
+  background-color: var(--color-rose-pink-muted); /* Muted pink for testimonial background */
+  padding: 20px;
+  border-radius: 8px;
+  /* Other card styles */
+}
+
+.section-background-green {
+  background-color: var(--color-sage-green-light); /* Light sage green for a section background */
+  padding: 30px 0;
+  /* Other section styles */
+}
+
+/* For elements like product cards, borders, etc. */
+.product-card {
+  border: 1px solid var(--color-light-grey);
+  background-color: var(--color-text-light); /* White background for product cards */
+  /* Other product card styles */
+}
+
+/* ------------------- NAVBAR ------------------- */
+.navbar {
+  transition: all 0.4s ease-in-out;
+  padding: 0.8rem 1rem;
+  background-color: #fff !important;
+  border-bottom: 1px solid #eee;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand,
+.nav-link {
+  transition: transform 1s;
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  padding: 0;
+}
+
+.navbar .nav-link:hover {
+  transform: none;
+  color: rgb(1, 130, 139) !important;
+  border-bottom: #000 solid .1px;
+  border-radius: 0;
+}
+
+/* Custom CSS to resolve Tailwind/Bootstrap Navbar conflict */
+
+/* 1. Hides the collapsible content on mobile when menuOpen is false */
+/* Using !important to ensure it overrides Tailwind's Preflight or other defaults */
+@media (max-width: 992px){
+.navbar-mobile-collapse:not(.show) {
+  display: none !important;
+}
+}
+
+/* 2. Overrides the hidden state on desktop (lg breakpoint: 992px) */
+/* This forces the element to be visible and display as a flex container on laptops and up */
+@media (min-width: 992px) {
+  .navbar-mobile-collapse {
+    /* Ensures it stays visible on desktop regardless of the 'show' class */
+    display: flex !important; 
+  }
+}
+
+/* ------------------- HERO ------------------- */
+.hero-home{
+  margin-top: 4rem;
+}
+.hero-home .p-5 {
+  background-color: rgba(232, 245, 233, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  height: 45vh;
+  text-align: center;
+}
+
+.hero-home h1 {
+  font-weight: 700;
+  color: #c1afaf;
+  letter-spacing: 0.5px;
+}
+
+.hero-home .lead {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.hero-home .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.6rem 1.5rem;
+}
+
+.hero-home .btn-primary:hover {
+  background-color: #005743;
+  border-color: #005743;
+}
+
+.hero-home .btn-outline-light {
+  border-radius: 50px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+}
+
+.hero-slide {
+  height: 65vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  animation: scrollBackground 10s linear infinite;
+  /* adjust speed */
+}
+
+@keyframes scrollBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  /* scroll horizontally */
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* ------------------- CATEGORY CARDS ------------------- */
+.category-card {
+  display: inline-block;
+  width: 130px;
+  margin-right: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.category-card img {
+  height: 130px;
+  width: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-light);
+}
+
+/* ------------------- PRODUCT CARDS ------------------- */
+/*.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}*/
+.product-card:hover {
+  transform: translateY(-5px);
+  /*box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  background: white;*/
+}
+
+.product-img {
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+.add-to-cart {
+  bottom: -50px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .add-to-cart {
+  bottom: 10px;
+  opacity: 1;
+}
+
+
+/* ------------------- BADGES ------------------- */
+.badge-hot,
+.badge-editor,
+.badge-sale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-bottom-right-radius: 0.4rem;
+  z-index: 10;
+}
+
+.badge-hot {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.badge-editor {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.badge-sale {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+/* ------------------- SCROLLABLE SECTIONS ------------------- */
+.custom-scrollbar {
+  overflow-x: auto;
+  display: flex;
+  gap: 1rem;
+  padding: 0 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.custom-scrollbar>* {
+  scroll-snap-align: start;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* ------------------- CUSTOMER TESTIMONIALS ------------------- */
+.testimonial-card {
+  border: 1px solid #eee;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 260px;
+  text-align: center;
+  background: #fff;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: #444;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------- SOCIAL WALL ------------------- */
+.social-pic {
+  width: 200px;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+.social-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.social-pic:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ------------------- FAVORITE ICON ------------------- */
+/* Favorite Icon floating outside */
+.favorite-wrapper {
+  position: absolute;
+  top: -10px;
+  /* slightly above the card */
+  right: -10px;
+  /* float outside right corner */
+  z-index: 10;
+}
+
+.favorite-icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.favorite-icon:hover {
+  transform: scale(1.4);
+}
+
+
+
+/* ------------------- BUTTONS ------------------- */
+.btn-warning {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+  color: var(--text-dark) !important;
+}
+
+.btn-warning:hover {
+  background-color: #e67e22 !important;
+  border-color: #e67e22 !important;
+}
+
+.btn-outline-primary {
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ------------------- HOVER EFFECTS ------------------- */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-grow {
+  transition: transform 0.3s ease;
+}
+
+.hover-grow:hover {
+  transform: scale(1.02);
+}
+
+/* ------------------- RESPONSIVE ------------------- */
+@media (max-width: 768px) {
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .hero-home .p-5 {
+    height: auto;
+    padding: 2rem;
+  }
+
+  .product-card img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .category-card {
+    width: 100px;
+  }
+
+  .category-card img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .product-card img {
+    height: 150px;
+  }
+}
+
+/* ------------------- ANIMATIONS ------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero animations */
+.hero-home {
+  animation: fadeIn 1.2s ease-out;
+}
+
+.hero-home h1,
+.hero-home .lead,
+.hero-home .btn-primary,
+.hero-home .btn-outline-light {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-home h1 {
+  animation-delay: 0.2s;
+}
+
+.hero-home .lead {
+  animation-delay: 0.4s;
+}
+
+.hero-home .btn-primary {
+  animation-delay: 0.6s;
+}
+
+.hero-home .btn-outline-light {
+  animation-delay: 0.8s;
+}
+
+/* Category & product cards animations */
+.category-card,
+.product-card,
+.testimonial-card {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.category-card:nth-child(1),
+.product-card:nth-child(1),
+.testimonial-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.category-card:nth-child(2),
+.product-card:nth-child(2),
+.testimonial-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.category-card:nth-child(3),
+.product-card:nth-child(3),
+.testimonial-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.category-card:nth-child(4),
+.product-card:nth-child(4),
+.testimonial-card:nth-child(4) {
+  animation-delay: 0.8s;
+}
+
+/* Scroll-triggered fade-in */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------- CHECKOUT PAGE ------------------- */
+.checkout-page h1,
+.checkout-page h4 {
+  color: var(--text-dark);
+}
+
+.checkout-page .card {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.checkout-page .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.checkout-page .form-label {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.checkout-page .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.checkout-page .btn-primary:hover {
+  background-color: #00818a;
+  border-color: #00b98e;
+}
+
+.checkout-page .btn-outline-secondary {
+  border-radius: 50px;
+  font-weight: 500;
+}
+
+.checkout-page .rounded-circle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.checkout-page small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.checkout-page .bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.checkout-page .bg-light {
+  background-color: #f8f7f3 !important;
+  border: 1px solid #ccc;
+}
+
+.checkout-page .border {
+  border: 1px solid #ccc !important;
+}
+
+.checkout-page .card-body h6 {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.checkout-page p {
+  color: #444;
+}
+
+.checkout-page .alert {
+  border-radius: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .checkout-page .row {
+    flex-direction: column;
+  }
+
+  .checkout-page .col-lg-6 {
+    margin-bottom: 2rem;
+  }
+}
+
+.progress {
+  background-color: #e9ecef;
+}
+
+.progress-bar {
+  transition: width 0.4s ease;
+}
+
+/* ------------------- CHANGES BY ARKO ------------------- */
+.container-xl {
+  max-width: 100%;
+}
+
+.navbar {
+  padding: 10px;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+/*.categori{
+transition: transform .2s;
+}*/
+
+.categori:hover {
+  /* transform: scale(1.1);*/
+  border-radius: 0;
+  border-bottom: #000 solid 2px;
+}
+
+.favorite-wrapper {
+  top: 0;
+  right: 0;
+}
+
+/* Existing CSS for favorite icon */
+/* Initial State: Hiding the icon and positioning it far outside the left */
+.product-card .favorite-wrapper {
+  padding: 10px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  /* Final resting position (e.g., 10px from the right) */
+  z-index: 5;
+
+  /* Back colour */
+  background: transparent;
+  border-radius: 10%;
+  /* --- KEY CHANGE 1: Push the icon to the left, outside the card --- */
+  opacity: 0;
+  /* Use a large negative percentage to push it outside the card boundary */
+  transform: translateX(50%);
+
+  /* --- KEY CHANGE 2: Smooth Transition for Position and Opacity --- */
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+
+  pointer-events: none;
+}
+
+/* Hover State: Sliding it into its final position */
+.product-card:hover .favorite-wrapper {
+  opacity: 1;
+  /* Fade in */
+
+  /* Slide it back to its default calculated position (right: 10px) */
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+.product-img-new {
+  border-radius: 3%;
+}
+
+/* --- NEW/CORRECTED CSS FOR IMAGE BOX SHADOW ON HOVER --- */
+
+.fav {
+  border: none;
+  background-color: transparent;
+}
+
+.hero-home {
+  margin-bottom: 0;
+}
+
+/* Styling for the main section */
+.cat {
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0;
+  background-color: rgb(247, 211, 164);
+}
+
+/* Styling for the inner container holding the cards */
+.custom-scrollbar {
+  display: flex;
+  justify-content: space-around;
+  /* This creates the space between and around the cards */
+  /* Allows cards to wrap to the next line */
+  /* Add other styling for the scrollbar effect if needed (e.g., height, overflow-x) */
+}
+
+.border-0 {
+  border-radius: 3%;
+  padding: 5px;
+}
+
+/* 1. Ensure the parent is positioned correctly to contain the overlay */
+
+
+/* 2. Style the price overlay */
+.price-overlay {
+  /* Positioning */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+
+  /* Styling */
+  padding: 8px 0;
+  text-align: center;
+
+  /* Hover Control (Initial state) */
+  opacity: 0;
+  /* Starts hidden */
+  transform: translateY(100%);
+  /* Start off-screen below the image */
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+  pointer-events: none;
+  /* Allows clicks to pass through when hidden/unimportant */
+}
+
+/* 3. Show the price overlay ONLY when the main product card is hovered */
+.product-card:hover .price-overlay {
+  opacity: 1;
+  /* Fade in */
+  transform: translateY(0);
+  /* Slide into position */
+  pointer-events: auto;
+  /* Re-enable pointer events if needed for clicks/text selection */
+}
+
+.text-primary-my {
+  color: white !important;
+  background: rgb(0, 29, 194);
+  display: inline-flex;
+  border-radius: 15px;
+  padding: 0 10px;
+}
+
+.page-title {
+  /* padding: 40px 0; */
+  margin: 4rem 0 0 0;
+  height: 10rem;
+  justify-content: space-around;
+  display: flex;
+  align-items: center;
+}
+
+.bg-green {
+  background: rgb(8, 165, 144);
+}
+
+.bg-yellow {
+  background: rgb(246, 141, 62);
+}
+
+.fw-bold-white {
+  color: white !important;
+}
+
+.container {
+  max-width: 100% !important;
+}
+
+.img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.col-lg-3 {
+  width: 18%;
+}
+
+.col-lg-9 {
+  width: 82%;
+}
